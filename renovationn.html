@@ -1,0 +1,4211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>شركة الصفا للتشطيبات الفاخرة | Al Safa Luxury Finishing</title>
+    <meta name="description"
+        content="شركة الصفا - الريادة في التشطيبات الفاخرة والترميم الهندسي منذ 2008. حول منزلك إلى تحفة معمارية بتصاميم عصرية وحرفية عالية.">
+    <meta name="keywords" content="تشطيبات فاخرة, ترميم, ديكورات, واجهات, شركة الصفا, تصميم داخلي">
+    <meta name="author" content="شركة الصفا">
+    <meta property="og:title" content="شركة الصفا للتشطيبات الفاخرة">
+    <meta property="og:description" content="أكثر من 15 عاماً من التميز في عالم التشطيبات">
+    <meta property="og:image" content="images/alsaf.jpg">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+    <link rel="apple-touch-icon" href="images/alsaf.jpg" />
+    <link rel="icon" href="images/alsaf.jpg" />
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&family=Reem+Kufi:wght@400;600;700&display=swap');
+
+        /* CSS Variables with Theme Support */
+        :root {
+            --primary: #0a2540;
+            --primary-light: #1e3a5f;
+            --primary-dark: #051a2c;
+            --primary-rgb: 10, 37, 64;
+
+            --gold: #d4af37;
+            --gold-light: #f1c40f;
+            --gold-dark: #b8960c;
+            --gold-rgb: 212, 175, 55;
+
+            --gradient-gold: linear-gradient(135deg, #d4af37, #f1c40f, #d4af37);
+            --gradient-gold-hover: linear-gradient(135deg, #c4a030, #e0b80f, #c4a030);
+            --gradient-dark: linear-gradient(135deg, #0a2540, #1a3a5f, #0a2540);
+            --gradient-dark-hover: linear-gradient(135deg, #1a3a5f, #2a4a6f, #1a3a5f);
+
+            --shadow-sm: 0 5px 15px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 15px 35px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.15);
+            --shadow-gold: 0 10px 30px rgba(212, 175, 55, 0.2);
+            --shadow-gold-hover: 0 15px 40px rgba(212, 175, 55, 0.3);
+
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+
+            --border-radius-sm: 10px;
+            --border-radius-md: 20px;
+            --border-radius-lg: 30px;
+            --border-radius-xl: 40px;
+            --border-radius-xxl: 50px;
+
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --transition-slow: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+            --font-primary: 'Cairo', 'Tajawal', sans-serif;
+            --font-display: 'Reem Kufi', 'Cairo', sans-serif;
+        }
+
+        /* Dark Theme */
+        [data-theme="dark"] {
+            --primary: #1a3a5f;
+            --primary-light: #2a4a6f;
+            --primary-dark: #0a2540;
+            --gradient-dark: linear-gradient(135deg, #1a3a5f, #2a4a6f, #1a3a5f);
+            background: #121212;
+            color: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background: #f8fafc;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: linear-gradient(to bottom, #f1f1f1, #e1e1e1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, var(--gold), var(--gold-dark));
+            border-radius: 6px;
+            border: 2px solid #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(45deg, var(--gold-dark), var(--gold));
+        }
+
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-dark);
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        .loading-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-logo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: var(--gradient-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary);
+            animation: pulseLogo 2s ease-in-out infinite;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.5);
+        }
+
+        @keyframes pulseLogo {
+
+            0%,
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 50px rgba(212, 175, 55, 0.5);
+            }
+
+            50% {
+                transform: scale(1.1);
+                box-shadow: 0 0 80px rgba(212, 175, 55, 0.8);
+            }
+        }
+
+        .loader-progress {
+            width: 200px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .loader-bar {
+            width: 0%;
+            height: 100%;
+            background: var(--gradient-gold);
+            animation: loadProgress 2s ease-in-out forwards;
+        }
+
+        @keyframes loadProgress {
+            to {
+                width: 100%;
+            }
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(10, 37, 64, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: white;
+            padding: 0.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-md);
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 0.3rem 5%;
+            background: rgba(10, 37, 64, 0.98);
+            border-bottom-color: var(--gold);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+        }
+
+        .logo-img {
+            height: 45px;
+            width: auto;
+            border-radius: 12px;
+            border: 2px solid var(--gold);
+            padding: 2px;
+            background: white;
+            transition: var(--transition-bounce);
+        }
+
+        .logo:hover .logo-img {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 30px var(--gold);
+        }
+
+        @media (min-width: 768px) {
+            .logo-img {
+                height: 55px;
+            }
+        }
+
+        .logo span {
+            color: var(--gold);
+            font-weight: 900;
+            font-size: 1.2rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (min-width: 768px) {
+            .logo span {
+                font-size: 1.8rem;
+            }
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        @media (min-width: 768px) {
+            .logo-text {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-left: 1rem;
+        }
+
+        .theme-toggle:hover {
+            background: var(--gold);
+            color: var(--primary);
+            transform: rotate(180deg);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: white;
+            font-size: 1.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .menu-toggle:hover {
+            background: var(--gold);
+            color: var(--primary);
+        }
+
+        @media (max-width: 991px) {
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        nav {
+            transition: 0.3s;
+        }
+
+        @media (max-width: 991px) {
+            nav {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 80%;
+                max-width: 350px;
+                height: calc(100vh - 70px);
+                background: rgba(10, 37, 64, 0.98);
+                backdrop-filter: blur(10px);
+                padding: 2rem;
+                border-right: 1px solid rgba(212, 175, 55, 0.2);
+                overflow-y: auto;
+                z-index: 999;
+            }
+
+            nav.active {
+                right: 0;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        nav ul {
+            display: flex;
+            gap: 1rem;
+            list-style: none;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::before,
+        nav ul li a.active::before {
+            width: 80%;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--gold);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .cta-button {
+            background: var(--gradient-gold);
+            color: var(--primary);
+            padding: 0.7rem 2rem;
+            border-radius: 30px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+            z-index: -1;
+        }
+
+        .cta-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        @media (max-width: 576px) {
+            .cta-button {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-gold-hover);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid var(--gold);
+        }
+
+        .cta-button.secondary:hover {
+            background: var(--gold);
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            background: var(--gradient-dark);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            margin-top: 0;
+            padding-top: 80px;
+        }
+
+        .hero-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 5%;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        @media (min-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 4rem;
+            }
+        }
+
+        .hero-text {
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 0.5rem 1.5rem;
+            border-radius: var(--border-radius-xl);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(5px);
+            animation: fadeInLeft 1s ease;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-text h1 {
+            font-size: 2.5rem;
+            color: white;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            font-weight: 900;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .hero-text h1 {
+                font-size: 4rem;
+                text-align: right;
+            }
+        }
+
+        .hero-text h1 span {
+            color: var(--gold);
+            display: block;
+            font-size: 3rem;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            background: linear-gradient(45deg, var(--gold), var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .hero-text h1 span {
+                font-size: 5rem;
+            }
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInRight 1s ease 0.2s both;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        @media (min-width: 992px) {
+            .hero-buttons {
+                justify-content: flex-start;
+            }
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        @media (min-width: 992px) {
+            .hero-stats {
+                justify-content: flex-start;
+            }
+        }
+
+        .stat-item {
+            text-align: center;
+            min-width: 100px;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius-md);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: var(--transition);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--gold);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--gold);
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .hero-image {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto;
+            animation: fadeInRight 1s ease 0.2s both;
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: var(--border-radius-lg);
+            border: 4px solid rgba(212, 175, 55, 0.3);
+            animation: float 6s ease-in-out infinite;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .hero-badge-offer {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: var(--gradient-gold);
+            color: var(--primary);
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--border-radius-xl);
+            font-weight: 900;
+            animation: pulse 2s infinite;
+            box-shadow: var(--shadow-gold);
+            z-index: 3;
+        }
+
+        @media (min-width: 768px) {
+            .hero-badge-offer {
+                top: -20px;
+                right: -20px;
+                padding: 1rem 2rem;
+                font-size: 1.2rem;
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            animation: floatElement 15s infinite linear;
+        }
+
+        .floating-element:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            width: 80px;
+            height: 80px;
+            animation-delay: -2s;
+        }
+
+        .floating-element:nth-child(2) {
+            bottom: 20%;
+            right: 10%;
+            width: 120px;
+            height: 120px;
+            animation-delay: -5s;
+        }
+
+        .floating-element:nth-child(3) {
+            top: 50%;
+            left: 50%;
+            width: 60px;
+            height: 60px;
+            animation-delay: -8s;
+        }
+
+        @keyframes floatElement {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            25% {
+                transform: translate(10px, 10px) rotate(90deg);
+            }
+
+            50% {
+                transform: translate(20px, -10px) rotate(180deg);
+            }
+
+            75% {
+                transform: translate(-10px, 20px) rotate(270deg);
+            }
+
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+
+        /* Why Choose Us Section */
+        .why-choose-section {
+            padding: 6rem 5%;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-choose-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.03) 0%, transparent 70%);
+            animation: rotateGradient 20s linear infinite;
+        }
+
+        @keyframes rotateGradient {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .why-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .why-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .why-header h2 {
+            font-size: 3rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1rem;
+            font-family: var(--font-display);
+        }
+
+        @media (max-width: 768px) {
+            .why-header h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        .why-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--gradient-gold);
+            border-radius: 2px;
+        }
+
+        .why-header p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 576px) {
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 992px) {
+            .why-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .why-card {
+            background: #f8fafc;
+            border-radius: var(--border-radius-lg);
+            padding: 2.5rem;
+            transition: var(--transition-bounce);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
+        }
+
+        .why-card.aos-animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .why-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-gold);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+
+        .why-card:hover::before {
+            transform: translateX(0);
+        }
+
+        .why-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-gold-hover);
+        }
+
+        .why-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.2));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            color: var(--gold);
+            transition: var(--transition-bounce);
+        }
+
+        .why-card:hover .why-icon {
+            transform: rotate(10deg) scale(1.1);
+            background: var(--gradient-gold);
+            color: var(--primary);
+        }
+
+        .why-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .why-card p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .why-features {
+            list-style: none;
+        }
+
+        .why-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+            color: #555;
+        }
+
+        .why-features li i {
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+
+        .why-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 4rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f8fafc, #fff);
+            border-radius: var(--border-radius-xxl);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-stats::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .why-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+        }
+
+        .why-stat-item {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .why-stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--gold);
+            display: block;
+            line-height: 1;
+        }
+
+        .why-stat-label {
+            color: var(--primary);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* Before/After Section */
+        .before-after-section {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, #f8fafc, #ffffff);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-family: var(--font-display);
+        }
+
+        @media (max-width: 576px) {
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        .section-header h2 i {
+            color: var(--gold);
+            margin-left: 0.5rem;
+            animation: rotateIcon 3s infinite linear;
+        }
+
+        @keyframes rotateIcon {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .section-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: var(--gradient-gold);
+            color: var(--primary);
+            padding: 0.3rem 1.5rem;
+            border-radius: var(--border-radius-xxl);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-badge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            to {
+                left: 200%;
+            }
+        }
+
+        .before-after-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        @media (min-width: 768px) {
+            .before-after-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .before-after-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .before-after-card {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-bounce);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
+        }
+
+        .before-after-card.aos-animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .before-after-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-gold-hover);
+        }
+
+        .ba-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .ba-header h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .ba-header h3 i {
+            color: var(--gold);
+        }
+
+        .ba-type {
+            background: var(--gradient-gold);
+            color: var(--primary);
+            padding: 0.3rem 1rem;
+            border-radius: var(--border-radius-xxl);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .ba-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px;
+            background: #eee;
+            position: relative;
+        }
+
+        .ba-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .ba-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .before-after-card:hover .ba-image img {
+            transform: scale(1.2);
+        }
+
+        .ba-label {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: var(--border-radius-xxl);
+            font-size: 0.8rem;
+            font-weight: 700;
+            z-index: 2;
+            backdrop-filter: blur(5px);
+        }
+
+        .ba-image.before .ba-label {
+            background: var(--danger);
+        }
+
+        .ba-image.after .ba-label {
+            background: var(--success);
+        }
+
+        .ba-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            opacity: 0;
+            transition: var(--transition);
+            color: white;
+            backdrop-filter: blur(5px);
+        }
+
+        .ba-image:hover .ba-overlay {
+            opacity: 1;
+        }
+
+        .ba-overlay i {
+            font-size: 3rem;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .ba-overlay i.fa-times-circle {
+            color: var(--danger);
+        }
+
+        .ba-overlay i.fa-check-circle {
+            color: var(--success);
+        }
+
+        .ba-details {
+            padding: 1.5rem;
+        }
+
+        .ba-features {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .ba-features span {
+            background: #f8fafc;
+            padding: 0.4rem 1rem;
+            border-radius: var(--border-radius-xxl);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #555;
+            border: 1px solid #eee;
+        }
+
+        .ba-features span i {
+            color: var(--gold);
+        }
+
+        .ba-description {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .ba-progress {
+            margin-top: 1rem;
+        }
+
+        .ba-progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .ba-progress-bar {
+            height: 8px;
+            background: #eee;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .ba-progress-fill {
+            height: 100%;
+            background: var(--gradient-gold);
+            border-radius: 10px;
+            width: 0;
+            transition: width 1s ease;
+        }
+
+        .before-after-card:hover .ba-progress-fill {
+            width: 95%;
+        }
+
+        /* Gallery Filters */
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 2rem;
+            border: 2px solid var(--gold);
+            background: transparent;
+            color: var(--primary);
+            border-radius: var(--border-radius-xl);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--gradient-gold);
+            color: var(--primary);
+            border-color: transparent;
+        }
+
+        /* Combined Grid */
+        .combined-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 576px) {
+            .combined-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 992px) {
+            .combined-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .combined-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .combined-card {
+            background: white;
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-bounce);
+            height: 100%;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            position: relative;
+            cursor: pointer;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
+        }
+
+        .combined-card.aos-animate {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .combined-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-gold-hover);
+        }
+
+        .combined-image {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+        }
+
+        @media (max-width: 576px) {
+            .combined-image {
+                height: 220px;
+            }
+        }
+
+        .combined-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .combined-card:hover .combined-image img {
+            transform: scale(1.2);
+        }
+
+        .combined-tag {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--gradient-gold);
+            color: var(--primary);
+            padding: 0.4rem 1rem;
+            border-radius: var(--border-radius-xxl);
+            font-size: 0.8rem;
+            font-weight: 700;
+            z-index: 2;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .combined-zoom {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            width: 45px;
+            height: 45px;
+            background: var(--gradient-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.3rem;
+            cursor: pointer;
+            transform: scale(0) rotate(-180deg);
+            transition: var(--transition-bounce);
+            border: none;
+            z-index: 3;
+            box-shadow: var(--shadow-gold);
+        }
+
+        .combined-card:hover .combined-zoom {
+            transform: scale(1) rotate(0);
+        }
+
+        .combined-zoom:hover {
+            transform: scale(1.1) rotate(90deg) !important;
+        }
+
+        .combined-info {
+            padding: 1.5rem;
+        }
+
+        .combined-info h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .combined-info p {
+            color: #666;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .combined-info p i {
+            color: var(--gold);
+        }
+
+        .combined-type-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold);
+            padding: 0.2rem 0.8rem;
+            border-radius: var(--border-radius-xxl);
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        /* Facade Gallery Section */
+        .facade-gallery-section {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, #f8fafc, #ffffff);
+        }
+
+        .facade-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 576px) {
+            .facade-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 992px) {
+            .facade-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .facade-card {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-bounce);
+            height: 100%;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
+        }
+
+        .facade-card.aos-animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .facade-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-gold-hover);
+        }
+
+        .facade-image {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        @media (max-width: 576px) {
+            .facade-image {
+                height: 250px;
+            }
+        }
+
+        .facade-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .facade-card:hover .facade-image img {
+            transform: scale(1.2);
+        }
+
+        .facade-tag {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--gradient-gold);
+            color: var(--primary);
+            padding: 0.4rem 1rem;
+            border-radius: var(--border-radius-xxl);
+            font-size: 0.8rem;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        .facade-zoom {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            width: 45px;
+            height: 45px;
+            background: var(--gradient-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.3rem;
+            cursor: pointer;
+            transform: scale(0) rotate(-180deg);
+            transition: var(--transition-bounce);
+            border: none;
+            z-index: 3;
+            box-shadow: var(--shadow-gold);
+        }
+
+        .facade-card:hover .facade-zoom {
+            transform: scale(1) rotate(0);
+        }
+
+        .facade-zoom:hover {
+            transform: scale(1.1) rotate(90deg) !important;
+        }
+
+        .facade-info {
+            padding: 1.5rem;
+        }
+
+        .facade-info h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .facade-info p {
+            color: #666;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .facade-info p i {
+            color: var(--gold);
+        }
+
+        /* Steps Section */
+        .steps-section {
+            padding: 6rem 5%;
+            background: var(--gradient-dark);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .steps-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.05"><path d="M0 0 L100 100 M100 0 L0 100" stroke="%23d4af37" stroke-width="0.5"/></svg>');
+            background-size: 30px;
+            animation: moveDiagonal 20s linear infinite;
+        }
+
+        @keyframes moveDiagonal {
+            from {
+                background-position: 0 0;
+            }
+
+            to {
+                background-position: 50px 50px;
+            }
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        @media (min-width: 576px) {
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 992px) {
+            .steps-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius-lg);
+            backdrop-filter: blur(10px);
+            position: relative;
+            transition: var(--transition-bounce);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0;
+            transform: translateY(30px) scale(0.9);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .step-card.aos-animate {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--gold);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            width: 35px;
+            height: 35px;
+            background: var(--gradient-gold);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            box-shadow: var(--shadow-gold);
+        }
+
+        @media (min-width: 768px) {
+            .step-number {
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+        }
+
+        .step-icon {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            animation: bounceStep 2s infinite;
+        }
+
+        @keyframes bounceStep {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .step-card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .step-card p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 6rem 5%;
+            background: white;
+        }
+
+        .testimonials-slider {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+
+        .testimonial-card {
+            background: #f8fafc;
+            border-radius: var(--border-radius-lg);
+            padding: 2rem;
+            margin: 1rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: var(--transition-bounce);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-size: 8rem;
+            font-family: serif;
+            color: rgba(212, 175, 55, 0.1);
+            line-height: 1;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: var(--shadow-gold-hover);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--gradient-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary);
+            border: 3px solid var(--gold);
+        }
+
+        .testimonial-info h4 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .testimonial-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-rating {
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-rating i {
+            margin-left: 0.2rem;
+            animation: starPulse 1s ease-in-out infinite;
+        }
+
+        .testimonial-rating i:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .testimonial-rating i:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .testimonial-rating i:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .testimonial-rating i:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .testimonial-rating i:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes starPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+                color: var(--gold-light);
+            }
+        }
+
+        .testimonial-text {
+            color: #555;
+            line-height: 1.8;
+            font-style: italic;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, #f8fafc, #ffffff);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: var(--border-radius-md);
+            margin-bottom: 1rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
+        }
+
+        .faq-item.aos-animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .faq-item:hover {
+            box-shadow: var(--shadow-gold);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .faq-question i {
+            color: var(--gold);
+            transition: var(--transition-bounce);
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            color: #666;
+        }
+
+        .faq-item.active .faq-answer {
+            padding-bottom: 1.5rem;
+            max-height: 200px;
+        }
+
+        /* Team Section */
+        .team-section {
+            padding: 6rem 5%;
+            background: white;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 576px) {
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 992px) {
+            .team-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .team-card {
+            background: #f8fafc;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-bounce);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .team-card.aos-animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-gold-hover);
+        }
+
+        .team-image {
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .team-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .team-card:hover .team-image img {
+            transform: scale(1.1);
+        }
+
+        .team-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .team-info h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .team-info p {
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .team-social a {
+            width: 35px;
+            height: 35px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            transition: var(--transition);
+        }
+
+        .team-social a:hover {
+            background: var(--gradient-gold);
+            color: var(--primary);
+            transform: translateY(-3px) rotate(360deg);
+        }
+
+        /* Blog Section */
+        .blog-section {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, #f8fafc, #ffffff);
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 576px) {
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 992px) {
+            .blog-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-bounce);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .blog-card.aos-animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-gold-hover);
+        }
+
+        .blog-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .blog-card:hover .blog-image img {
+            transform: scale(1.1);
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+
+        .blog-date {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold);
+            padding: 0.3rem 1rem;
+            border-radius: var(--border-radius-xxl);
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .blog-content h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-content p {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .blog-link {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .blog-link:hover {
+            gap: 1rem;
+            color: var(--gold-dark);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 4rem 5%;
+        }
+
+        .cta-card {
+            background: var(--gradient-gold);
+            border-radius: var(--border-radius-xxl);
+            padding: 4rem 2rem;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .cta-card::before,
+        .cta-card::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: floatCta 10s infinite linear;
+        }
+
+        .cta-card::before {
+            top: -100px;
+            right: -100px;
+        }
+
+        .cta-card::after {
+            bottom: -100px;
+            left: -100px;
+            animation-delay: -5s;
+        }
+
+        @keyframes floatCta {
+            from {
+                transform: rotate(0deg) translate(0, 0);
+            }
+
+            to {
+                transform: rotate(360deg) translate(20px, 20px);
+            }
+        }
+
+        .cta-card h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-card p {
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-buttons .cta-button {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 3rem;
+        }
+
+        .cta-buttons .cta-button:hover {
+            background: var(--primary-light);
+        }
+
+        .cta-buttons .cta-button:last-child {
+            background: white;
+            color: var(--primary);
+        }
+
+        .cta-buttons .cta-button:last-child:hover {
+            background: #f0f0f0;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 4rem 5% 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-gold);
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        @media (min-width: 576px) {
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 992px) {
+            .footer-container {
+                grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            }
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo span {
+            color: var(--gold);
+        }
+
+        .footer-about p {
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: var(--transition-bounce);
+            font-size: 1.2rem;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .footer-social a:hover {
+            background: var(--gradient-gold);
+            color: var(--primary);
+            transform: translateY(-5px) rotate(360deg);
+        }
+
+        .footer-links h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .footer-links h4::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--gradient-gold);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--gold);
+            transform: translateX(-5px);
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .footer-contact i {
+            color: var(--gold);
+            width: 20px;
+        }
+
+        .footer-newsletter input {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: var(--border-radius-md);
+            margin-bottom: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .footer-newsletter input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-newsletter button {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--gradient-gold);
+            border: none;
+            border-radius: var(--border-radius-md);
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .footer-newsletter button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 3rem;
+            padding-top: 2rem;
+            text-align: center;
+            opacity: 0.7;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Lightbox Modal */
+        .lightbox-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            z-index: 10000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox-modal.active {
+            display: flex;
+            animation: fadeIn 0.3s;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 95%;
+            max-height: 95%;
+        }
+
+        @media (min-width: 768px) {
+            .lightbox-content {
+                max-width: 90%;
+            }
+        }
+
+        .lightbox-image {
+            max-width: 100%;
+            max-height: 85vh;
+            border-radius: var(--border-radius-md);
+            border: 3px solid var(--gold);
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.5);
+            animation: zoomIn 0.3s ease;
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .lightbox-image {
+                max-height: 90vh;
+                border-radius: var(--border-radius-lg);
+                border: 4px solid var(--gold);
+            }
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            width: 45px;
+            height: 45px;
+            background: var(--gradient-gold);
+            border: none;
+            border-radius: 50%;
+            color: var(--primary);
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition-bounce);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-gold);
+        }
+
+        @media (min-width: 768px) {
+            .lightbox-close {
+                top: -50px;
+                left: -50px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+
+        .lightbox-close:hover {
+            transform: rotate(90deg) scale(1.1);
+            background: #ff4444;
+            color: white;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 45px;
+            height: 45px;
+            background: var(--gradient-gold);
+            border: none;
+            border-radius: 50%;
+            color: var(--primary);
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition-bounce);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            box-shadow: var(--shadow-gold);
+        }
+
+        .lightbox-nav:hover {
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .lightbox-nav.prev {
+            right: -20px;
+        }
+
+        .lightbox-nav.next {
+            left: -20px;
+        }
+
+        @media (min-width: 768px) {
+            .lightbox-nav.prev {
+                right: -70px;
+            }
+
+            .lightbox-nav.next {
+                left: -70px;
+            }
+        }
+
+        .lightbox-counter {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 1rem;
+            background: rgba(212, 175, 55, 0.3);
+            padding: 0.5rem 2rem;
+            border-radius: var(--border-radius-xxl);
+            backdrop-filter: blur(5px);
+            white-space: nowrap;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .lightbox-title {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 1.2rem;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 0.5rem 1.5rem;
+            border-radius: var(--border-radius-xxl);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        @media (max-width: 576px) {
+            .lightbox-nav {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+
+            .lightbox-nav.prev {
+                right: 5px;
+            }
+
+            .lightbox-nav.next {
+                left: 5px;
+            }
+
+            .lightbox-counter {
+                bottom: -35px;
+                font-size: 0.8rem;
+                padding: 0.3rem 1rem;
+            }
+
+            .lightbox-title {
+                top: -35px;
+                font-size: 0.9rem;
+                padding: 0.3rem 1rem;
+            }
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-bounce);
+            z-index: 99;
+            box-shadow: var(--shadow-gold);
+            border: none;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            background: var(--gradient-gold-hover);
+        }
+
+        /* WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: var(--transition-bounce);
+            z-index: 99;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            animation: pulseWhatsApp 2s infinite;
+        }
+
+        @keyframes pulseWhatsApp {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            }
+
+            50% {
+                transform: scale(1.1);
+                box-shadow: 0 10px 30px rgba(37, 211, 102, 0.6);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            }
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(360deg);
+            background: #20ba57;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .hero-text h1 span {
+                font-size: 2.5rem;
+            }
+
+            .why-header h2 {
+                font-size: 2rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .cta-card h2 {
+                font-size: 1.5rem;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-links h4::after {
+                right: 50%;
+                transform: translateX(50%);
+            }
+
+            .footer-social {
+                justify-content: center;
+            }
+
+            .footer-contact p {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons .cta-button {
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .stat-item {
+                min-width: 80px;
+            }
+
+            .stat-number {
+                font-size: 1.5rem;
+            }
+
+            .gallery-filters {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .filter-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Animation Keyframes */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+
+            header,
+            footer,
+            .cta-section,
+            .back-to-top,
+            .whatsapp-float {
+                display: none;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+
+            .hero-section {
+                min-height: auto;
+                padding: 2rem 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader-logo">
+            <i class="fas fa-building"></i>
+        </div>
+        <div class="loader-progress">
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="#home"><img src="images/alsaf.jpg" alt="شعار شركة الصفا" class="logo-img"></a>
+                <span>شركة</span>
+                <span class="logo-text">الصفا</span>
+            </div>
+
+            <div style="display: flex; align-items: center;">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <nav id="nav">
+                <ul>
+                    <li><a href="#home" class="active">الرئيسية</a></li>
+                    <li><a href="#why-choose">لماذا نحن</a></li>
+                    <li><a href="#projects">مشاريعنا</a></li>
+                    <!-- <li><a href="#team">فريق العمل</a></li> -->
+                    <li><a href="#testimonials">آراء العملاء</a></li>
+                    <!-- <li><a href="#blog">المدونة</a></li> -->
+                    <li><a href="#faq">الأسئلة الشائعة</a></li>
+                    <!-- <li><a href="#contact">اتصل بنا</a></li> -->
+                </ul>
+            </nav>
+
+            <a href="#contact" class="cta-button">
+                <i class="fas fa-phone-alt"></i>
+                تواصل معنا
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="hero-particles" id="particles-js"></div>
+
+        <div class="floating-elements">
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-text" data-aos="fade-up" data-aos-duration="1000">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i>
+                    أكثر من 15 عاماً من التميز
+                </div>
+
+                <h1>
+                    خدمات التشطيب
+                    <span>والترميم</span>
+                </h1>
+
+                <p>نحوّل منزلك إلى تحفة فنية بلمسات عصرية واحترافية. أكثر من 500 مشروع ناجح في جميع أنحاء مصر</p>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="cta-button">
+                        <i class="fas fa-images"></i>
+                        شاهد أعمالنا
+                    </a>
+                    <a href="#contact" class="cta-button secondary">
+                        <i class="fas fa-calendar-alt"></i>
+                        احصل على استشارة مجانية
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">مشروع ناجح</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">15</span>
+                        <span class="stat-label">عام خبرة</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">98%</span>
+                        <span class="stat-label">عملاء سعداء</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">فريق عمل</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                <img src="images/alsaf.jpg" alt="مشروع تشطيب">
+                <div class="hero-badge-offer">
+                    <i class="fas fa-tag"></i>
+                    خصم 20% لفترة محدودة
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose-section" id="why-choose">
+        <div class="why-container">
+            <div class="why-header" data-aos="fade-up">
+                <h2>لماذا شركة الصفا؟</h2>
+                <p>أكثر من 15 عاماً من التميز والثقة في عالم التشطيبات والديكورات</p>
+            </div>
+
+            <div class="why-grid">
+                <div class="why-card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
+                    <div class="why-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3>خبرة وجودة</h3>
+                    <p>نمتلك خبرة تزيد عن 15 عاماً في مجال التشطيبات والديكورات، ونفخر بتقديم أعلى مستويات الجودة.</p>
+                    <ul class="why-features">
+                        <li><i class="fas fa-check-circle"></i> أكثر من 500 مشروع ناجح</li>
+                        <li><i class="fas fa-check-circle"></i> فريق عمل محترف</li>
+                        <li><i class="fas fa-check-circle"></i> استخدام أفضل الخامات</li>
+                    </ul>
+                </div>
+
+                <div class="why-card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                    <div class="why-icon">
+                        <i class="fas fa-paint-roller"></i>
+                    </div>
+                    <h3>تشطيب وديكور</h3>
+                    <p>نقدم خدمة متكاملة تجمع بين التشطيب الهندسي والديكورات العصرية لتحصل على مساحة متكاملة الجمال.</p>
+                    <ul class="why-features">
+                        <li><i class="fas fa-check-circle"></i> تصميم داخلي عصري</li>
+                        <li><i class="fas fa-check-circle"></i> تشطيب عالي الجودة</li>
+                        <li><i class="fas fa-check-circle"></i> ديكورات فاخرة</li>
+                    </ul>
+                </div>
+
+                <div class="why-card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+                    <div class="why-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>التزام بالمواعيد</h3>
+                    <p>نلتزم بالجدول الزمني المتفق عليه ونضمن لك تسليم المشروع في الموعد المحدد دون أي تأخير.</p>
+                    <ul class="why-features">
+                        <li><i class="fas fa-check-circle"></i> جدول زمني واضح</li>
+                        <li><i class="fas fa-check-circle"></i> متابعة يومية</li>
+                        <li><i class="fas fa-check-circle"></i> تقارير دورية</li>
+                    </ul>
+                </div>
+
+                <div class="why-card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+                    <div class="why-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3>ضمان على الأعمال</h3>
+                    <p>نقدم ضماناً على جميع أعمال التشطيب لمدة تصل إلى 5 سنوات، لضمان راحتك وثقتك الكاملة.</p>
+                    <ul class="why-features">
+                        <li><i class="fas fa-check-circle"></i> ضمان على الخامات</li>
+                        <li><i class="fas fa-check-circle"></i> ضمان على التنفيذ</li>
+                        <li><i class="fas fa-check-circle"></i> دعم فني مستمر</li>
+                    </ul>
+                </div>
+
+                <div class="why-card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="500">
+                    <div class="why-icon">
+                        <i class="fas fa-tag"></i>
+                    </div>
+                    <h3>أسعار تنافسية</h3>
+                    <p>نقدم أفضل الأسعار في السوق مع الحفاظ على أعلى مستويات الجودة، ونضمن لك أفضل قيمة مقابل أموالك.
+                    </p>
+                    <ul class="why-features">
+                        <li><i class="fas fa-check-circle"></i> عروض خاصة</li>
+                        <li><i class="fas fa-check-circle"></i> شفافية في الأسعار</li>
+                    </ul>
+                </div>
+
+                <div class="why-card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="600">
+                    <div class="why-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>دعم واستشارات</h3>
+                    <p>نقدم استشارات مجانية وندعمك في كل خطوة، من التصميم حتى الاستلام، لضمان تحقيق رؤيتك بالكامل.</p>
+                    <ul class="why-features">
+                        <li><i class="fas fa-check-circle"></i> استشارات مجانية</li>
+                        <li><i class="fas fa-check-circle"></i> متابعة مستمرة</li>
+                        <li><i class="fas fa-check-circle"></i> خدمة ما بعد البيع</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="why-stats" data-aos="zoom-in" data-aos-duration="1000">
+                <div class="why-stat-item">
+                    <span class="why-stat-number">500+</span>
+                    <span class="why-stat-label">مشروع مكتمل</span>
+                </div>
+                <div class="why-stat-item">
+                    <span class="why-stat-number">98%</span>
+                    <span class="why-stat-label">عملاء راضون</span>
+                </div>
+                <div class="why-stat-item">
+                    <span class="why-stat-number">15</span>
+                    <span class="why-stat-label">عام خبرة</span>
+                </div>
+                <div class="why-stat-item">
+                    <span class="why-stat-number">50+</span>
+                    <span class="why-stat-label">فريق عمل</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Before/After Section -->
+    <section class="before-after-section" id="projects">
+        <div class="section-header" data-aos="fade-up">
+            <span class="category-badge">قبل وبعد</span>
+            <h2><i class="fas fa-clipboard-check"></i> مشاريع واجهات قبل وبعد التشطيب</h2>
+            <p>شاهد الفرق بنفسك - تحولات مذهلة في واجهات العمارات بلمسات شركة الصفا</p>
+        </div>
+
+        <div class="before-after-container">
+            <!-- مشروع 1 -->
+            <div class="before-after-card" onclick="openLightbox(0, 'beforeAfter')" data-aos="fade-up"
+                data-aos-duration="1000" data-aos-delay="100">
+                <div class="ba-header">
+                    <h3><i class="fas fa-map-marker-alt"></i> عمارة - حدائق اكتوبر</h3>
+                    <span class="ba-type">واجهة</span>
+                </div>
+                <div class="ba-comparison">
+                    <div class="ba-image before">
+                        <img src="images/1.jpeg" alt="قبل التشطيب">
+                        <div class="ba-label">قبل</div>
+                        <div class="ba-overlay">
+                            <i class="fas fa-times-circle"></i>
+                            <span>حالة الواجهة قبل</span>
+                        </div>
+                    </div>
+                    <div class="ba-image after">
+                        <img src="images/11.jpeg" alt="بعد التشطيب">
+                        <div class="ba-label">بعد</div>
+                        <div class="ba-overlay">
+                            <i class="fas fa-check-circle"></i>
+                            <span>بعد تشطيب الصفا</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="ba-details">
+                    <div class="ba-features">
+                        <span><i class="fas fa-calendar-alt"></i> 45 يوم</span>
+                        <span><i class="fas fa-tag"></i> توفير 30%</span>
+                    </div>
+                    <p class="ba-description">
+                        تحويل واجهة عمارة قديمة إلى تصميم عصري - تغيير كامل للواجهة بالحجر الفرعوني مع إضاءة ليلية
+                    </p>
+                    <div class="ba-progress">
+                        <div class="ba-progress-label">
+                            <span>نسبة التحسن</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="ba-progress-bar">
+                            <div class="ba-progress-fill" style="width: 95%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- مشروع 2 -->
+            <div class="before-after-card" onclick="openLightbox(1, 'beforeAfter')" data-aos="fade-up"
+                data-aos-duration="1000" data-aos-delay="200">
+                <div class="ba-header">
+                    <h3><i class="fas fa-map-marker-alt"></i> عمارة - حدائق الاهرام</h3>
+                    <span class="ba-type">واجهة</span>
+                </div>
+                <div class="ba-comparison">
+                    <div class="ba-image before">
+                        <img src="images/45/1.jpeg" alt="قبل التشطيب">
+                        <div class="ba-label">قبل</div>
+                        <div class="ba-overlay">
+                            <i class="fas fa-times-circle"></i>
+                            <span>حالة الواجهة قبل</span>
+                        </div>
+                    </div>
+                    <div class="ba-image after">
+                        <img src="images/132/1.jpeg" alt="بعد التشطيب">
+                        <div class="ba-label">بعد</div>
+                        <div class="ba-overlay">
+                            <i class="fas fa-check-circle"></i>
+                            <span>بعد تشطيب الصفا</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="ba-details">
+                    <div class="ba-features">
+                        <span><i class="fas fa-calendar-alt"></i> 60 يوم</span>
+                        <span><i class="fas fa-tag"></i> توفير 35%</span>
+                    </div>
+                    <p class="ba-description">
+                        تجديد واجهة عمارة بالكامل - استخدام أحدث تقنيات العزل وألوان عصرية مع مدخل فخم من الرخام
+                    </p>
+                    <div class="ba-progress">
+                        <div class="ba-progress-label">
+                            <span>نسبة التحسن</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="ba-progress-bar">
+                            <div class="ba-progress-fill" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- مشروع 3 -->
+            <div class="before-after-card" onclick="openLightbox(2, 'beforeAfter')" data-aos="fade-up"
+                data-aos-duration="1000" data-aos-delay="300">
+                <div class="ba-header">
+                    <h3><i class="fas fa-map-marker-alt"></i> فيلا - حدائق اكتوبر</h3>
+                    <span class="ba-type">ترميم واجهة</span>
+                </div>
+                <div class="ba-comparison">
+                    <div class="ba-image before">
+                        <img src="images/J/1.jpeg" alt="قبل الترميم">
+                        <div class="ba-label">قبل</div>
+                        <div class="ba-overlay">
+                            <i class="fas fa-times-circle"></i>
+                            <span>حالة الواجهة قبل</span>
+                        </div>
+                    </div>
+                    <div class="ba-image after">
+                        <img src="images/162/2.jpeg" alt="بعد الترميم">
+                        <div class="ba-label">بعد</div>
+                        <div class="ba-overlay">
+                            <i class="fas fa-check-circle"></i>
+                            <span>بعد ترميم الصفا</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="ba-details">
+                    <div class="ba-features">
+                        <span><i class="fas fa-calendar-alt"></i> 50 يوم</span>
+                        <span><i class="fas fa-tag"></i> توفير 25%</span>
+                    </div>
+                    <p class="ba-description">
+                        ترميم واجهة فيلا قديمة - تغيير كامل للواجهة مع الحفاظ على الطابع المعماري الأصلي
+                    </p>
+                    <div class="ba-progress">
+                        <div class="ba-progress-label">
+                            <span>نسبة التحسن</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="ba-progress-bar">
+                            <div class="ba-progress-fill" style="width: 88%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section with Filters -->
+    <section class="combined-gallery-section">
+        <div class="section-header" data-aos="fade-up">
+            <span class="category-badge">معرض الأعمال</span>
+            <h2><i class="fas fa-paint-roller"></i> <i class="fas fa-couch"></i> تشطيب وديكورات داخلية</h2>
+            <p>مجموعة من أجمل مشاريع التشطيب والديكورات الداخلية الفاخرة</p>
+        </div>
+
+        <div class="gallery-filters" data-aos="fade-up" data-aos-delay="100">
+            <button class="filter-btn active" onclick="filterGallery('all')">الكل</button>
+            <button class="filter-btn" onclick="filterGallery('finishing')">تشطيب</button>
+            <button class="filter-btn" onclick="filterGallery('decor')">ديكور</button>
+            <button class="filter-btn" onclick="filterGallery('facade')">واجهات</button>
+        </div>
+
+        <div class="combined-grid" id="galleryGrid">
+            <!-- مشاريع تشطيب -->
+            <div class="combined-card finishing" data-category="finishing" onclick="openLightbox(0, 'combined')"
+                data-aos="zoom-in" data-aos-duration="1000">
+                <div class="combined-image">
+                    <img src="images/100m/7.jpeg" alt="تشطيب فاخر">
+                    <span class="combined-tag">تشطيب فاخر</span>
+                    <button class="combined-zoom" onclick="event.stopPropagation(); openLightbox(0, 'combined')">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                </div>
+                <div class="combined-info">
+                    <h3>تشطيب فيلا فاخرة</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> حدائق الأهرام</p>
+                    <span class="combined-type-badge">تشطيب كامل</span>
+                </div>
+            </div>
+
+            <div class="combined-card finishing" data-category="finishing" onclick="openLightbox(1, 'combined')"
+                data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="100">
+                <div class="combined-image">
+                    <img src="images/95m/1.jpeg" alt="تشطيب شقة">
+                    <span class="combined-tag">تشطيب عصري</span>
+                    <button class="combined-zoom" onclick="event.stopPropagation(); openLightbox(1, 'combined')">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                </div>
+                <div class="combined-info">
+                    <h3>تشطيب شقة عصرية</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> حدائق الأهرام</p>
+                    <span class="combined-type-badge">تشطيب كامل</span>
+                </div>
+            </div>
+
+            <!-- مشاريع ديكورات -->
+            <div class="combined-card decor" data-category="decor" onclick="openLightbox(2, 'combined')"
+                data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="200">
+                <div class="combined-image">
+                    <img src="images/45/1.jpeg" alt="ديكور صالة">
+                    <span class="combined-tag">ديكور فاخر</span>
+                    <button class="combined-zoom" onclick="event.stopPropagation(); openLightbox(2, 'combined')">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                </div>
+                <div class="combined-info">
+                    <h3>ديكور صالة فاخرة</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> حدائق الأهرام</p>
+                    <span class="combined-type-badge">ديكور داخلي</span>
+                </div>
+            </div>
+
+            <div class="combined-card decor" data-category="decor" onclick="openLightbox(3, 'combined')"
+                data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="300">
+                <div class="combined-image">
+                    <img src="images/132/1.jpeg" alt="ديكور غرفة معيشة">
+                    <span class="combined-tag">ديكور عصري</span>
+                    <button class="combined-zoom" onclick="event.stopPropagation(); openLightbox(3, 'combined')">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                </div>
+                <div class="combined-info">
+                    <h3>ديكور غرفة معيشة</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> حدائق الأهرام</p>
+                    <span class="combined-type-badge">ديكور داخلي</span>
+                </div>
+            </div>
+
+            <!-- مشاريع تشطيب -->
+            <div class="combined-card finishing" data-category="finishing" onclick="openLightbox(4, 'combined')"
+                data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="400">
+                <div class="combined-image">
+                    <img src="images/J/1.jpeg" alt="تشطيب بنتهاوس">
+                    <span class="combined-tag">تشطيب فاخر</span>
+                    <button class="combined-zoom" onclick="event.stopPropagation(); openLightbox(4, 'combined')">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                </div>
+                <div class="combined-info">
+                    <h3>تشطيب بنتهاوس</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> حدائق الأهرام</p>
+                    <span class="combined-type-badge">تشطيب كامل</span>
+                </div>
+            </div>
+
+            <!-- مشاريع ديكورات -->
+            <div class="combined-card decor" data-category="decor" onclick="openLightbox(5, 'combined')"
+                data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="500">
+                <div class="combined-image">
+                    <img src="images/162/2.jpeg" alt="ديكور مدخل">
+                    <span class="combined-tag">ديكور فاخر</span>
+                    <button class="combined-zoom" onclick="event.stopPropagation(); openLightbox(5, 'combined')">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                </div>
+                <div class="combined-info">
+                    <h3>ديكور مدخل فخم</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> حدائق الأهرام</p>
+                    <span class="combined-type-badge">ديكور داخلي</span>
+                </div>
+            </div>
+
+            <!-- واجهات -->
+            <div class="combined-card facade" data-category="facade" onclick="openLightbox(0, 'facade')"
+                data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="600">
+                <div class="combined-image">
+                    <img src="images/11.jpeg" alt="واجهة عمارة">
+                    <span class="combined-tag">واجهة عصرية</span>
+                    <button class="combined-zoom" onclick="event.stopPropagation(); openLightbox(0, 'facade')">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                </div>
+                <div class="combined-info">
+                    <h3>واجهة عمارة - حجر هاشمي</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> حدائق اكتوبر</p>
+                    <span class="combined-type-badge">واجهة</span>
+                </div>
+            </div>
+
+            <div class="combined-card facade" data-category="facade" onclick="openLightbox(1, 'facade')"
+                data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="700">
+                <div class="combined-image">
+                    <img src="images/1.jpeg" alt="واجهة عمارة">
+                    <span class="combined-tag">واجهة كلاسيك</span>
+                    <button class="combined-zoom" onclick="event.stopPropagation(); openLightbox(1, 'facade')">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                </div>
+                <div class="combined-info">
+                    <h3>واجهة عمارة - كسر حجر</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> حدائق اكتوبر</p>
+                    <span class="combined-type-badge">واجهة</span>
+                </div>
+            </div>
+
+            <div class="combined-card facade" data-category="facade" onclick="openLightbox(2, 'facade')"
+                data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="800">
+                <div class="combined-image">
+                    <img src="images/45/1.jpeg" alt="واجهة فيلا">
+                    <span class="combined-tag">واجهة عصرية</span>
+                    <button class="combined-zoom" onclick="event.stopPropagation(); openLightbox(2, 'facade')">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                </div>
+                <div class="combined-info">
+                    <h3>واجهة فيلا - حجر فرعوني</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> حدائق الأهرام</p>
+                    <span class="combined-type-badge">واجهة</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section" id="team">
+        <div class="section-header" data-aos="fade-up">
+            <span class="category-badge">فريق العمل</span>
+            <h2><i class="fas fa-users"></i> نخبة من أفضل المهندسين</h2>
+            <p>فريق متكامل من المهندسين والمصممين لتحقيق رؤيتك</p>
+        </div>
+
+        <div class="team-grid">
+            <div class="team-card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
+                <div class="team-image">
+                    <img src="images/team/1.jpg" alt="مهندس">
+                </div>
+                <div class="team-info">
+                    <h3>م. أحمد حسن</h3>
+                    <p>المدير التنفيذي</p>
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                <div class="team-image">
+                    <img src="images/team/2.jpg" alt="مهندس">
+                </div>
+                <div class="team-info">
+                    <h3>م. محمد علي</h3>
+                    <p>مدير التصميم</p>
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+                <div class="team-image">
+                    <img src="images/team/3.jpg" alt="مهندس">
+                </div>
+                <div class="team-info">
+                    <h3>م. خالد عمر</h3>
+                    <p>مدير التنفيذ</p>
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+                <div class="team-image">
+                    <img src="images/team/4.jpg" alt="مهندس">
+                </div>
+                <div class="team-info">
+                    <h3>م. عبدالله سعيد</h3>
+                    <p>مهندس ديكور</p>
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Steps Section -->
+    <section class="steps-section">
+        <div class="section-header" style="color: white;" data-aos="fade-up">
+            <h2 style="color: white;">خطوات العمل</h2>
+            <p style="color: rgba(255, 255, 255, 0.9);">نظام عمل منظم ومنهجي لضمان أفضل النتائج</p>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-card" data-aos="flip-right" data-aos-duration="1000" data-aos-delay="100">
+                <div class="step-number">1</div>
+                <div class="step-icon"><i class="fas fa-phone-alt"></i></div>
+                <h3>التواصل</h3>
+                <p>اتصل بنا لتحديد موعد معاينة مجانية</p>
+            </div>
+            <div class="step-card" data-aos="flip-right" data-aos-duration="1000" data-aos-delay="200">
+                <div class="step-number">2</div>
+                <div class="step-icon"><i class="fas fa-clipboard-check"></i></div>
+                <h3>المعاينة</h3>
+                <p>نزور العقار ونأخذ المقاسات</p>
+            </div>
+            <div class="step-card" data-aos="flip-right" data-aos-duration="1000" data-aos-delay="300">
+                <div class="step-number">3</div>
+                <div class="step-icon"><i class="fas fa-file-invoice"></i></div>
+                <h3>عرض السعر</h3>
+                <p>نقدم عرض سعر مفصل</p>
+            </div>
+            <div class="step-card" data-aos="flip-right" data-aos-duration="1000" data-aos-delay="400">
+                <div class="step-number">4</div>
+                <div class="step-icon"><i class="fas fa-hard-hat"></i></div>
+                <h3>بدء العمل</h3>
+                <p>نبدأ التنفيذ فور الاتفاق</p>
+            </div>
+            <div class="step-card" data-aos="flip-right" data-aos-duration="1000" data-aos-delay="500">
+                <div class="step-number">5</div>
+                <div class="step-icon"><i class="fas fa-key"></i></div>
+                <h3>التسليم</h3>
+                <p>نسلمك العقار بجودة عالية</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="section-header" data-aos="fade-up">
+            <span class="category-badge">آراء العملاء</span>
+            <h2><i class="fas fa-star"></i> ماذا يقول عملاؤنا</h2>
+            <p>نفخر بثقة عملائنا ونسعى دائماً لتقديم الأفضل</p>
+        </div>
+
+        <div class="testimonials-slider swiper" data-aos="fade-up" data-aos-delay="200">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="testimonial-info">
+                                <h4>أحمد محمد</h4>
+                                <p>عميل مميز</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "شركة الصفا قامت بتشطيب فيلتي باحترافية عالية جداً. التصميم كان رائعاً والتنفيذ دقيق
+                            والمواعيد كانت مضبوطة. أنصح بالتعامل معهم"
+                        </p>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="testimonial-info">
+                                <h4>محمد علي</h4>
+                                <p>عميل مميز</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "تعاملت مع شركة الصفا لتشطيب شقتي وكانت تجربة رائعة. الفريق محترف جداً والأسعار مناسبة
+                            والنتيجة النهائية كانت أفضل مما توقعت"
+                        </p>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="testimonial-info">
+                                <h4>خالد عبدالله</h4>
+                                <p>عميل مميز</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "قمنا بترميم واجهة العمارة مع شركة الصفا وكان العمل احترافي جداً. الالتزام بالمواعيد والدقة
+                            في التنفيذ والخامات عالية الجودة"
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="blog-section" id="blog">
+        <div class="section-header" data-aos="fade-up">
+            <span class="category-badge">المدونة</span>
+            <h2><i class="fas fa-blog"></i> أحدث المقالات</h2>
+            <p>نصائح وإرشادات في عالم التشطيبات والديكورات</p>
+        </div>
+
+        <div class="blog-grid">
+            <div class="blog-card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
+                <div class="blog-image">
+                    <img src="images/blog/1.jpg" alt="مدونة">
+                </div>
+                <div class="blog-content">
+                    <span class="blog-date"><i class="fas fa-calendar-alt"></i> 15 يناير 2026</span>
+                    <h3>أحدث اتجاهات الديكور لعام 2026</h3>
+                    <p>تعرف على أحدث صيحات الديكور الداخلي وكيف يمكن تطبيقها في منزلك</p>
+                    <a href="#" class="blog-link">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+
+            <div class="blog-card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                <div class="blog-image">
+                    <img src="images/blog/2.jpg" alt="مدونة">
+                </div>
+                <div class="blog-content">
+                    <span class="blog-date"><i class="fas fa-calendar-alt"></i> 10 يناير 2026</span>
+                    <h3>كيف تختار ألوان دهانات منزلك؟</h3>
+                    <p>دليل شامل لاختيار الألوان المناسبة لكل غرفة في منزلك</p>
+                    <a href="#" class="blog-link">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+
+            <div class="blog-card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+                <div class="blog-image">
+                    <img src="images/blog/3.jpg" alt="مدونة">
+                </div>
+                <div class="blog-content">
+                    <span class="blog-date"><i class="fas fa-calendar-alt"></i> 5 يناير 2026</span>
+                    <h3>نصائح لترميم المنازل القديمة</h3>
+                    <p>أهم النصائح لترميم منزلك القديم وتحويله إلى تحفة معمارية</p>
+                    <a href="#" class="blog-link">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div class="section-header" data-aos="fade-up">
+            <span class="category-badge">الأسئلة الشائعة</span>
+            <h2><i class="fas fa-question-circle"></i> أسئلة متكررة</h2>
+            <p>نجيب على أهم الأسئلة التي تهم عملائنا</p>
+        </div>
+
+        <div class="faq-container">
+            <div class="faq-item" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="100">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>كم تستغرق مدة التشطيب التقريبية؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>تختلف المدة حسب مساحة المشروع ونوع التشطيب المطلوب. نقدم جدولاً زمنياً مفصلاً قبل البدء ونلتزم به
+                        بدقة.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="200">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>هل تقدمون ضمان على الأعمال؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>نعم، نقدم ضماناً على جميع أعمال التشطيب لمدة تصل إلى 5 سنوات، مع دعم فني مستمر بعد التسليم.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="300">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>هل توفرون استشارات مجانية؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>نعم، نقدم استشارات مجانية وعروض سعر بدون أي التزام. يمكنك التواصل معنا لتحديد موعد معاينة.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="400">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>ما هي أنواع التشطيبات التي تقدمونها؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>نقدم جميع أنواع التشطيبات من اقتصادي إلى سوبر لوكس، مع استخدام أفضل الخامات وأحدث التصاميم.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="cta-card" data-aos="zoom-in" data-aos-duration="1000">
+            <h2>حول فكرتك إلى واقع مع شركة الصفا</h2>
+            <p>تواصل معنا اليوم للحصول على استشارة مجانية وعرض سعر</p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/201090516145" class="cta-button" target="_blank">
+                    <i class="fab fa-whatsapp"></i> واتساب
+                </a>
+                <a href="tel:+201020520511" class="cta-button">
+                    <i class="fas fa-phone-alt"></i> اتصل بنا
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about" data-aos="fade-up" data-aos-duration="1000">
+                <div class="footer-logo"><span>شركة</span> الصفا</div>
+                <p>الريادة والتميز في عالم العقارات والتشطيبات الفاخرة منذ أكثر من 15 عاماً. نقدم أفضل خدمات التشطيب
+                    والترميم بأعلى جودة وأفضل الأسعار.</p>
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/share/17ftsN15z4/" target="_blank"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/alsafa1.company" target="_blank"><i
+                            class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/201090516145" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#why-choose">لماذا نحن</a></li>
+                    <li><a href="#projects">مشاريعنا</a></li>
+                    <li><a href="#team">فريق العمل</a></li>
+                    <li><a href="#blog">المدونة</a></li>
+                    <li><a href="#faq">الأسئلة الشائعة</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                <h4>خدماتنا</h4>
+                <ul>
+                    <li><a href="#">تشطيب داخلي</a></li>
+                    <li><a href="#">واجهات خارجية</a></li>
+                    <li><a href="#">ديكورات</a></li>
+                    <li><a href="#">ترميم</a></li>
+                    <li><a href="#">استشارات هندسية</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+                <h4>معلومات الاتصال</h4>
+                <p><i class="fas fa-map-marker-alt"></i> حدائق اكتوبر - الجيزة</p>
+                <p><i class="fas fa-phone"></i> 01020520511</p>
+                <p><i class="fas fa-phone"></i> 01090516145</p>
+                <p><i class="fas fa-envelope"></i> info@alsafa.com</p>
+                <p><i class="fas fa-clock"></i> السبت - الخميس: 9ص - 9م</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom" data-aos="fade-up" data-aos-duration="1000">
+            <p>&copy; 2026 شركة الصفا. جميع الحقوق محفوظة. تصميم وتطوير شركة الصفا</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/201090516145" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox-modal" id="lightboxModal">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightboxClose"><i class="fas fa-times"></i></button>
+            <button class="lightbox-nav prev" id="lightboxPrev"><i class="fas fa-chevron-right"></i></button>
+            <img src="" alt="" class="lightbox-image" id="lightboxImage">
+            <button class="lightbox-nav next" id="lightboxNext"><i class="fas fa-chevron-left"></i></button>
+            <div class="lightbox-counter" id="lightboxCounter"></div>
+            <div class="lightbox-title" id="lightboxTitle"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <script>
+        // بيانات الصور
+        const galleryData = {
+            beforeAfter: {
+                images: [
+                    'images/11.jpeg',
+                    'images/132/1.jpeg',
+                    'images/162/2.jpeg'
+                ],
+                titles: [
+                    'عمارة حدائق اكتوبر - قبل وبعد',
+                    'عمارة حدائق الاهرام - قبل وبعد',
+                    'فيلا حدائق اكتوبر - قبل وبعد'
+                ]
+            },
+            combined: {
+                images: [
+                    'images/100m/7.jpeg',
+                    'images/95m/1.jpeg',
+                    'images/45/1.jpeg',
+                    'images/132/1.jpeg',
+                    'images/J/1.jpeg',
+                    'images/162/2.jpeg'
+                ],
+                titles: [
+                    'تشطيب فيلا فاخرة - حدائق الأهرام',
+                    'تشطيب شقة عصرية - حدائق الأهرام',
+                    'ديكور صالة فاخرة - حدائق الأهرام',
+                    'ديكور غرفة معيشة - حدائق الأهرام',
+                    'تشطيب بنتهاوس - حدائق الأهرام',
+                    'ديكور مدخل فخم - حدائق الأهرام'
+                ]
+            },
+            facade: {
+                images: [
+                    'images/11.jpeg',
+                    'images/1.jpeg',
+                    'images/45/1.jpeg'
+                ],
+                titles: [
+                    'واجهة عمارة - حجر هاشمي - حدائق اكتوبر',
+                    'واجهة عمارة - كسر حجر - حدائق اكتوبر',
+                    'واجهة فيلا - حجر فرعوني - حدائق الأهرام'
+                ]
+            }
+        };
+
+        let currentGallery = 'combined';
+        let currentIndex = 0;
+
+        // عناصر Lightbox
+        const lightbox = document.getElementById('lightboxModal');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+        const lightboxCounter = document.getElementById('lightboxCounter');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Loading Overlay
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').classList.add('hidden');
+            }, 2000);
+        });
+
+        // فتح Lightbox
+        function openLightbox(index, gallery) {
+            currentGallery = gallery;
+            currentIndex = index;
+            updateLightbox();
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        window.openLightbox = openLightbox;
+
+        // تحديث Lightbox
+        function updateLightbox() {
+            const data = galleryData[currentGallery];
+            if (data && data.images[currentIndex]) {
+                lightboxImage.src = data.images[currentIndex];
+                lightboxCounter.textContent = `${currentIndex + 1} / ${data.images.length}`;
+                lightboxTitle.textContent = data.titles[currentIndex] || 'صورة المشروع';
+            }
+        }
+
+        // إغلاق Lightbox
+        lightboxClose.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        // الصورة السابقة
+        lightboxPrev.addEventListener('click', () => {
+            const data = galleryData[currentGallery];
+            if (data) {
+                currentIndex = (currentIndex - 1 + data.images.length) % data.images.length;
+                updateLightbox();
+            }
+        });
+
+        // الصورة التالية
+        lightboxNext.addEventListener('click', () => {
+            const data = galleryData[currentGallery];
+            if (data) {
+                currentIndex = (currentIndex + 1) % data.images.length;
+                updateLightbox();
+            }
+        });
+
+        // التنقل بالأسهم
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+
+            if (e.key === 'Escape') {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = '';
+            } else if (e.key === 'ArrowRight') {
+                const data = galleryData[currentGallery];
+                if (data) {
+                    currentIndex = (currentIndex - 1 + data.images.length) % data.images.length;
+                    updateLightbox();
+                }
+            } else if (e.key === 'ArrowLeft') {
+                const data = galleryData[currentGallery];
+                if (data) {
+                    currentIndex = (currentIndex + 1) % data.images.length;
+                    updateLightbox();
+                }
+            }
+        });
+
+        // إغلاق بالنقر خارج الصورة
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // القائمة المتنقلة
+        const menuToggle = document.getElementById('menuToggle');
+        const nav = document.getElementById('nav');
+
+        menuToggle.addEventListener('click', () => {
+            nav.classList.toggle('active');
+            const icon = menuToggle.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!nav.contains(e.target) && !menuToggle.contains(e.target) && nav.classList.contains('active')) {
+                nav.classList.remove('active');
+                const icon = menuToggle.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-times');
+            }
+        });
+
+        // تأثير التمرير على الهيدر
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // زر العودة للأعلى
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // تفعيل الروابط النشطة في القائمة
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('nav ul li a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // FAQ Accordion
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            faqItem.classList.toggle('active');
+        }
+
+        window.toggleFaq = toggleFaq;
+
+        // Swiper Slider
+        new Swiper('.testimonials-slider', {
+            direction: 'horizontal',
+            loop: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            breakpoints: {
+                320: {
+                    slidesPerView: 1,
+                    spaceBetween: 20
+                },
+                768: {
+                    slidesPerView: 2,
+                    spaceBetween: 30
+                },
+                1024: {
+                    slidesPerView: 3,
+                    spaceBetween: 40
+                }
+            }
+        });
+
+        // Gallery Filter
+        function filterGallery(category) {
+            const cards = document.querySelectorAll('.combined-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.includes(category === 'all' ? 'الكل' :
+                    category === 'finishing' ? 'تشطيب' :
+                        category === 'decor' ? 'ديكور' : 'واجهات')) {
+                    btn.classList.add('active');
+                }
+            });
+
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'scale(1)';
+                    }, 50);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'scale(0.8)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
+        window.filterGallery = filterGallery;
+
+        // Smooth Scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+
+                    // Close mobile menu if open
+                    if (nav.classList.contains('active')) {
+                        nav.classList.remove('active');
+                        const icon = menuToggle.querySelector('i');
+                        icon.classList.add('fa-bars');
+                        icon.classList.remove('fa-times');
+                    }
+                }
+            });
+        });
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+        });
+
+        // Particles.js
+        particlesJS('particles-js', {
+            particles: {
+                number: {
+                    value: 80,
+                    density: {
+                        enable: true,
+                        value_area: 800
+                    }
+                },
+                color: {
+                    value: '#d4af37'
+                },
+                shape: {
+                    type: 'circle',
+                    stroke: {
+                        width: 0,
+                        color: '#000000'
+                    },
+                    polygon: {
+                        nb_sides: 5
+                    }
+                },
+                opacity: {
+                    value: 0.5,
+                    random: false,
+                    anim: {
+                        enable: false,
+                        speed: 1,
+                        opacity_min: 0.1,
+                        sync: false
+                    }
+                },
+                size: {
+                    value: 3,
+                    random: true,
+                    anim: {
+                        enable: false,
+                        speed: 40,
+                        size_min: 0.1,
+                        sync: false
+                    }
+                },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: '#d4af37',
+                    opacity: 0.4,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 6,
+                    direction: 'none',
+                    random: false,
+                    straight: false,
+                    out_mode: 'out',
+                    bounce: false,
+                    attract: {
+                        enable: false,
+                        rotateX: 600,
+                        rotateY: 1200
+                    }
+                }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: {
+                    onhover: {
+                        enable: true,
+                        mode: 'repulse'
+                    },
+                    onclick: {
+                        enable: true,
+                        mode: 'push'
+                    },
+                    resize: true
+                },
+                modes: {
+                    grab: {
+                        distance: 400,
+                        line_linked: {
+                            opacity: 1
+                        }
+                    },
+                    bubble: {
+                        distance: 400,
+                        size: 40,
+                        duration: 2,
+                        opacity: 8,
+                        speed: 3
+                    },
+                    repulse: {
+                        distance: 200,
+                        duration: 0.4
+                    },
+                    push: {
+                        particles_nb: 4
+                    },
+                    remove: {
+                        particles_nb: 2
+                    }
+                }
+            },
+            retina_detect: true
+        });
+    </script>
+</body>
+
+</html>
